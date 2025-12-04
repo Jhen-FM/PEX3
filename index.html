@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Garagem Rápida | Mecânica e Serviços Automotivos</title>
+  <meta name="description" content="Garagem Rápida: manutenção preventiva e corretiva, revisão completa, troca de óleo, alinhamento e balanceamento. Agende online." />
+  <style>
+    :root{
+      --bg:#0f172a;        /* slate-900 */
+      --card:#111827;      /* gray-900 */
+      --muted:#9ca3af;     /* gray-400 */
+      --text:#e5e7eb;      /* gray-200 */
+      --accent:#22c55e;    /* green-500 */
+      --accent-2:#60a5fa;  /* blue-400 */
+      --warn:#f59e0b;      /* amber-500 */
+      --danger:#ef4444;    /* red-500 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; background:linear-gradient(180deg, #0b1227 0%, #0f172a 100%); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol"; }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(8px);
+      background:rgba(15, 23, 42, .75); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.4px}
+    .brand .logo{
+      width:40px; height:40px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, #1e293b 60%);
+      box-shadow: inset 0 0 40px rgba(34,197,94,.3), 0 6px 14px rgba(0,0,0,.4);
+    }
+    .nav-links{display:flex; gap:18px; font-weight:500}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:12px 18px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      color:var(--text); transition: all .2s ease; cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.2)}
+    .btn.primary{
+      border:none; background:linear-gradient(180deg, var(--accent), #16a34a);
+      color:#04110a; font-weight:700; box-shadow: 0 10px 30px rgba(34,197,94,.24);
+    }
+    .btn.secondary{
+      border-color: rgba(96,165,250,.5);
+      background: linear-gradient(180deg, rgba(96,165,250,.22), rgba(96,165,250,.06));
+      color:#dbeafe;
+    }
+    /* Hero */
+    .hero{
+      position:relative; overflow:hidden;
+      padding:64px 0 40px;
+    }
+    .hero-grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:32px; align-items:center}
+    .hero h1{
+      font-size:clamp(28px, 5vw, 46px); line-height:1.1; margin:0 0 14px 0;
+      text-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .hero p{color:var(--muted); font-size:clamp(16px, 2.2vw, 18px)}
+    .hero-card{
+      background:linear-gradient(180deg, rgba(17,24,39,.9), rgba(17,24,39,.7));
+      border:1px solid rgba(255,255,255,.08); border-radius: var(--radius);
+      padding:22px; box-shadow: var(--shadow);
+    }
+    .stat-row{display:flex; gap:18px; margin-top:16px; flex-wrap:wrap}
+    .stat{flex:1; min-width:160px; padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,.08); background: rgba(2,6,23,.35)}
+    .stat h3{margin:0; font-size:22px}
+    .stat span{color:var(--muted); font-size:13px}
+    /* Section */
+    section{padding:40px 0}
+    .section-title{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:20px}
+    .section-title h2{margin:0; font-size:28px}
+    .section-title p{margin:0; color:var(--muted)}
+    /* Cards */
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .card{
+      background:linear-gradient(180deg, rgba(17,24,39,.9), rgba(17,24,39,.7));
+      border:1px solid rgba(255,255,255,.08); border-radius: var(--radius);
+      padding:18px; box-shadow: var(--shadow);
+    }
+    .card h3{margin:0 0 6px 0; font-size:20px}
+    .card p{margin:0; color:var(--muted)}
+    .tag{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; margin:6px 6px 0 0; border:1px solid rgba(255,255,255,.12)}
+    .price{font-weight:800; font-size:22px; color:#d1fae5; margin-top:8px}
+    /* Pricing */
+    .pricing{grid-template-columns: repeat(3, 1fr)}
+    .plan .features{margin:12px 0 0 0; display:grid; gap:8px}
+    .plan .features li{list-style:none; display:flex; gap:10px; align-items:flex-start}
+    .plan .features li::before{content:"✓"; color:var(--accent)}
+    /* Booking form */
+    form{display:grid; gap:12px}
+    input, select, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+      background: rgba(2,6,23,.35); color:var(--text); outline:none;
+    }
+    textarea{min-height:100px; resize:vertical}
+    .two{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    /* Testimonials */
+    .testi{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    .quote{font-style:italic; color:#cbd5e1}
+    .customer{margin-top:10px; color:var(--muted)}
+    /* Contact */
+    .contact{display:grid; grid-template-columns: 1.3fr .7fr; gap:18px}
+    .map{
+      border-radius: var(--radius); overflow:hidden; border:1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow); height:260px; background: #0a0f1f;
+      display:flex; align-items:center; justify-content:center; color:#93c5fd
+    }
+    footer{
+      border-top:1px solid rgba(255,255,255,.08); margin-top:40px;
+      padding:28px 0; color:var(--muted); font-size:14px
+    }
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .grid, .pricing, .testi{grid-template-columns: 1fr 1fr}
+      .contact{grid-template-columns: 1fr}
+      .two{grid-template-columns: 1fr}
+    }
+    @media (max-width: 640px){
+      .grid, .pricing, .testi{grid-template-columns: 1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          Garagem Rápida
+          <div style="color:var(--muted); font-weight:500; font-size:12px">Mecânica • Elétrica • Pneus</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#planos">Planos</a>
+        <a href="#agendar">Agendar</a>
+        <a href="#contato">Contato</a>
+        <a href="#depoimentos">Depoimentos</a>
+      </nav>
+      <a class="btn primary" href="#agendar">Agendar agora</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Performance e confiança para o seu carro, em tempo real.</h1>
+        <p>Atendemos na hora, sem burocracia. Revisão completa, troca de óleo, freios, alinhamento e elétrica com garantia.</p>
+        <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap">
+          <a class="btn primary" href="#agendar">Agendar serviço</a>
+          <a class="btn secondary" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><h3>15 min</h3><span>Check básico</span></div>
+          <div class="stat"><h3>24/7</h3><span>Agendamento online</span></div>
+          <div class="stat"><h3>98%</h3><span>Clientes satisfeitos</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 style="margin:0 0 8px 0">Diagnóstico Express</h3>
+        <p class="quote">“Entrou, revisou e saiu rodando. A experiência que você espera, sem surpresas.”</p>
+        <div style="display:grid; gap:8px; margin-top:12px">
+          <span class="tag">Troca de óleo</span>
+          <span class="tag">Freios</span>
+          <span class="tag">Alinhamento e balanceamento</span>
+          <span class="tag">Suspensão</span>
+          <span class="tag">Elétrica</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="servicos">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Serviços</h2>
+          <p>Manutenção preventiva e corretiva com peças certificadas e garantia.</p>
+        </div>
+        <a class="btn" href="#agendar">Solicitar orçamento</a>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Troca de óleo e filtros</h3>
+          <p>Óleo sintético/semissintético, filtro de óleo, ar e combustível conforme fabricante.</p>
+          <div class="price">a partir de R$ 149</div>
+        </article>
+        <article class="card">
+          <h3>Freios</h3>
+          <p>Pastilhas, discos, fluido e inspeção do sistema ABS.</p>
+          <div class="price">a partir de R$ 199</div>
+        </article>
+        <article class="card">
+          <h3>Alinhamento e balanceamento</h3>
+          <p>Geometria, cambagem e rodízio de pneus com relatório.</p>
+          <div class="price">a partir de R$ 129</div>
+        </article>
+        <article class="card">
+          <h3>Suspensão</h3>
+          <p>Amortecedores, molas, buchas e bandejas com teste de impacto.</p>
+          <div class="price">a partir de R$ 249</div>
+        </article>
+        <article class="card">
+          <h3>Elétrica</h3>
+          <p>Bateria, alternador, iluminação, scanner e correção de falhas.</p>
+          <div class="price">a partir de R$ 179</div>
+        </article>
+        <article class="card">
+          <h3>Ar-condicionado</h3>
+          <p>Higienização, troca de filtro e recarga de gás.</p>
+          <div class="price">a partir de R$ 159</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="planos">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Planos e pacotes</h2>
+          <p>Economia e previsibilidade para cuidar do seu carro.</p>
+        </div>
+        <a class="btn" href="#agendar">Fechar pacote</a>
+      </div>
+      <div class="grid pricing">
+        <article class="card plan">
+          <h3>Essencial</h3>
+          <div class="price">R$ 349 / semestre</div>
+          <ul class="features">
+            <li>Troca de óleo e filtro (2x)</li>
+            <li>Check de 30 itens</li>
+            <li>Scanner OBD</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn primary" href="#agendar">Assinar</a></div>
+        </article>
+        <article class="card plan">
+          <h3>Completo</h3>
+          <div class="price">R$ 649 / ano</div>
+          <ul class="features">
+            <li>Troca de óleo e filtros</li>
+            <li>Alinhamento e balanceamento (2x)</li>
+            <li>Higienização do ar</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn primary" href="#agendar">Assinar</a></div>
+        </article>
+        <article class="card plan">
+          <h3>Frota</h3>
+          <div class="price">Sob consulta</div>
+          <ul class="features">
+            <li>Gestão de múltiplos veículos</li>
+            <li>Relatórios e SLA</li>
+            <li>Condições comerciais especiais</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn primary" href="#contato">Contato comercial</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="agendar">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Agendar serviço</h2>
+          <p>Preencha os dados e retornamos rapidamente com confirmação.</p>
+        </div>
+        <div style="display:flex; gap:10px">
+          <button class="btn" type="button" id="prefill">Usar dados de exemplo</button>
+        </div>
+      </div>
+      <div class="card">
+        <form id="booking-form" novalidate>
+          <div class="two">
+            <div>
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" type="text" placeholder="Seu nome completo" required />
+            </div>
+            <div>
+              <label for="telefone">Telefone</label>
+              <input id="telefone" name="telefone" type="tel" placeholder="(11) 99999-9999" required />
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="voce@exemplo.com" required />
+            </div>
+            <div>
+              <label for="data">Data preferida</label>
+              <input id="data" name="data" type="date" required />
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="servico">Serviço</label>
+              <select id="servico" name="servico" required>
+                <option value="">Selecione...</option>
+                <option>Troca de óleo</option>
+                <option>Freios</option>
+                <option>Alinhamento e balanceamento</option>
+                <option>Suspensão</option>
+                <option>Elétrica</option>
+                <option>Ar-condicionado</option>
+              </select>
+            </div>
+            <div>
+              <label for="veiculo">Veículo</label>
+              <input id="veiculo" name="veiculo" type="text" placeholder="Marca / Modelo / Ano" required />
+            </div>
+          </div>
+          <div>
+            <label for="observacao">Observações</label>
+            <textarea id="observacao" name="observacao" placeholder="Descreva sintomas, ruídos, luzes no painel, etc."></textarea>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center">
+            <button class="btn primary" type="submit">Enviar pedido</button>
+            <span id="form-status" style="color:var(--muted)"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="depoimentos">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Depoimentos</h2>
+          <p>Quem confia, recomenda.</p>
+        </div>
+      </div>
+      <div class="testi">
+        <article class="card">
+          <p class="quote">“Trocaram óleo e resolveram um barulho na suspensão no mesmo dia. Atendimento excelente!”</p>
+          <div class="customer">— Camila, Volkswagen Polo</div>
+        </article>
+        <article class="card">
+          <p class="quote">“Preço justo e transparência. O relatório pós-serviço me deixou muito seguro.”</p>
+          <div class="customer">— Renato, Chevrolet Onix</div>
+        </article>
+        <article class="card">
+          <p class="quote">“Agendamento online ajudou demais. Cheguei, fiz alinhamento e saí para uma viagem tranquilo.”</p>
+          <div class="customer">— Patrícia, Toyota Corolla</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contato">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Contato</h2>
+          <p>Estamos em São Paulo, atendendo toda a região metropolitana.</p>
+        </div>
+        <a class="btn" href="tel:+5511999999999">Ligar agora</a>
+      </div>
+      <div class="contact">
+        <div class="card">
+          <h3>Fale conosco</h3>
+          <p style="color:var(--muted)">WhatsApp: (11) 99999-9999 • Email: contato@garagemrapida.com</p>
+          <p style="color:var(--muted)">Endereço: Av. das Oficinas, 123 — Vila Mecânica, São Paulo/SP</p>
+          <div style="margin-top:14px; display:flex; gap:10px">
+            <a class="btn secondary" href="#agendar">Agendar</a>
+            <a class="btn" href="mailto:contato@garagemrapida.com">Enviar e-mail</a>
+          </div>
+        </div>
+        <div class="map">
+          Mapa/Imagem do local (substitua por embed do Google Maps)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>© <span id="year"></span> Garagem Rápida — Todos os direitos reservados.</div>
+      <div>Política de privacidade • Termos de serviço</div>
+    </div>
+  </footer>
+
+  <script>
+    // Utilidades simples
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    // Prefill de exemplo no formulário
+    document.getElementById('prefill').addEventListener('click', () => {
+      document.getElementById('nome').value = 'João Silva';
+      document.getElementById('telefone').value = '(11) 91234-5678';
+      document.getElementById('email').value = 'joao.silva@example.com';
+      const hoje = new Date(); hoje.setDate(hoje.getDate() + 2);
+      document.getElementById('data').value = hoje.toISOString().split('T')[0];
+      document.getElementById('servico').value = 'Troca de óleo';
+      document.getElementById('veiculo').value = 'Chevrolet Onix 2020';
+      document.getElementById('observacao').value = 'Ruído ao frear e luz do ABS acendendo ocasionalmente.';
+    });
+
+    // Submissão do formulário (simulada)
+    document.getElementById('booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.style.color = '#93c5fd';
+      status.textContent = 'Enviando...';
+
+      // Coleta dos dados
+      const payload = {
+        nome: document.getElementById('nome').value.trim(),
+        telefone: document.getElementById('telefone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        data: document.getElementById('data').value,
+        servico: document.getElementById('servico').value,
+        veiculo: document.getElementById('veiculo').value.trim(),
+        observacao: document.getElementById('observacao').value.trim(),
+      };
+
+      // Validação mínima
+      const required = ['nome','telefone','email','data','servico','veiculo'];
+      const missing = required.filter(k => !payload[k]);
+      if(missing.length){
+        status.style.color = '#ef4444';
+        status.textContent = 'Preencha todos os campos obrigatórios.';
+        return;
+      }
+
+      // Simulação de envio (substituir por API real)
+      await new Promise(r => setTimeout(r, 900));
+
+      status.style.color = '#22c55e';
+      status.textContent = 'Pedido enviado! Em breve entraremos em contato.';
+      (e.target).reset();
+    });
+  </script>
+</body>
+</html>
